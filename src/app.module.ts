@@ -1,10 +1,8 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
 import { UsersModule } from './application/controllers/users/users.module';
-import { getDatabaseConfig, getReplicasConfig } from './config/database.config';
+import { getDatabaseConfig, getReplicsConfig } from './config/database.config';
 
 @Module({
   imports: [
@@ -19,7 +17,7 @@ import { getDatabaseConfig, getReplicasConfig } from './config/database.config';
         getDatabaseConfig(configService),
     }),
 
-    ...getReplicasConfig(new ConfigService()).map((replica) =>
+    ...getReplicsConfig(new ConfigService()).map((replica) =>
       TypeOrmModule.forRootAsync({
         name: replica.name,
         imports: [ConfigModule],
@@ -30,7 +28,7 @@ import { getDatabaseConfig, getReplicasConfig } from './config/database.config';
     ),
     UsersModule,
   ],
-  controllers: [AppController],
-  providers: [AppService],
+  controllers: [],
+  providers: [],
 })
 export class AppModule {}

@@ -12,11 +12,11 @@ export const getDatabaseConfig = (
   password: configService.get<string>('DB_MASTER_PASSWORD', 'admin123'),
   database: configService.get<string>('DB_MASTER_DATABASE', 'masterdb'),
   entities: [User],
-  synchronize: true, // Apenas para desenvolvimento
+  synchronize: true,
   logging: true,
 });
 
-export const getReplicasConfig = (
+export const getReplicsConfig = (
   configService: ConfigService,
 ): TypeOrmModuleOptions[] => [
   {
